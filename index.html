@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مدى">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <meta name="theme-color" content="#10221d">
   <meta name="description" content="مدى — متجر إلكتروني لمنتجات متنوعة، بتجربة تسوق سهلة وواضحة.">
   <title>مدى | MADA — متجر إلكتروني</title>
@@ -46,7 +52,7 @@
   <main>
     <div class="wrap hero" id="home">
       <div class="hero-card">
-        <div class="hero-copy"><div class="eyebrow">MADA • متجر إلكتروني متنوع</div><h1>اختياراتك المتنوعة،<br>في مكان واحد.</h1><p>أهلًا بك في متجر مدى. اكتشف منتجات مختارة بعناية، وتصفّح الأقسام بسهولة، واستفسر عن التفاصيل قبل إتمام طلبك.</p><a class="btn btn-primary" href="#products">اكتشف المنتجات ←</a><a class="btn btn-outline" href="#categories">تصفّح الأقسام</a></div>
+        <div class="hero-copy"><div class="eyebrow">MADA • متجر إلكتروني متنوع</div><h1>اختياراتك المتنوعة،<br>في مكان واحد.</h1><p>أهلًا بك في متجر مدى. اكتشف منتجات مختارة بعناية، وتصفّح الأقسام بسهولة، واستفسر عن التفاصيل قبل إتمام طلبك.</p><a class="btn btn-primary" href="#products">اكتشف المنتجات ←</a><a class="btn btn-outline" href="#categories">تصفّح الأقسام</a><button class="btn btn-primary" id="installBtn" type="button" style="margin-top:12px">ثبّت المتجر كتطبيق على هاتفك</button></div>
         <div class="hero-stamp" aria-hidden="true">MADA</div>
       </div>
     </div>
@@ -85,13 +91,13 @@
       </div>
     </div></section>
 
-    <section id="contact"><div class="wrap"><div class="contact"><div><h2>هل تبحث عن منتج معيّن؟</h2><p>أضف ما أعجبك إلى السلة، واحتفظ بملخص طلبك. سيتم تفعيل إرسال الطلبات مباشرة بعد إضافة رقم التواصل المعتمد للمتجر.</p></div><a class="btn btn-primary" href="#products">تصفّح المنتجات</a></div></div></section>
+    <section id="contact"><div class="wrap"><div class="contact"><div><h2>هل تبحث عن منتج معيّن؟</h2><p>راسلنا مباشرة عبر واتساب على الرقم 213798305234 أو عبر البريد الإلكتروني <a href="mailto:freddy2000anderson@gmail.com" style="color:#183c31;font-weight:bold">freddy2000anderson@gmail.com</a>.</p></div><a class="btn btn-primary" href="https://wa.me/213798305234" target="_blank" rel="noopener">تواصل عبر واتساب</a></div></div></section>
   </main>
 
-  <footer><div class="wrap"><div class="footer-row"><div class="brand"><span class="brand-mark">م</span><span class="brand-name">مَدى<small>M A D A</small></span></div><div class="footer-muted">متجر مدى — تجربة تسوّق بسيطة ومتنوعة.</div><div class="footer-links"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#contact">التواصل</a></div></div><div class="footer-muted" style="text-align:center;border-top:1px solid #ffffff20;margin-top:25px;padding-top:17px">© <span id="year"></span> MADA. جميع الحقوق محفوظة.</div></div></footer>
+  <footer><div class="wrap"><div class="footer-row"><div class="brand"><span class="brand-mark">م</span><span class="brand-name">مَدى<small>M A D A</small></span></div><div class="footer-muted">متجر مدى — تجربة تسوّق بسيطة ومتنوعة.<br><a href="https://wa.me/213798305234" target="_blank" rel="noopener">واتساب: 213798305234</a><br><a href="mailto:freddy2000anderson@gmail.com">freddy2000anderson@gmail.com</a></div><div class="footer-links"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#contact">التواصل</a></div></div><div class="footer-muted" style="text-align:center;border-top:1px solid #ffffff20;margin-top:25px;padding-top:17px">© <span id="year"></span> MADA. جميع الحقوق محفوظة.</div></div></footer>
 
   <div class="drawer-backdrop" id="drawerBackdrop"><aside class="drawer" aria-label="سلة التسوق"><div class="drawer-head"><strong>سلة التسوق</strong><button class="close-btn" id="cartClose">إغلاق ✕</button></div><div id="cartItems"></div><div id="cartActions" hidden><div class="drawer-total"><span>عدد المنتجات</span><span id="cartTotal">0</span></div><button class="btn btn-primary" id="checkoutOpen">متابعة الطلب</button></div></aside></div>
-  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="orderTitle">بيانات الطلب</h3><button class="close-btn" id="modalClose">✕</button></div><p>أدخل بياناتك لتجهيز ملخص الطلب. لن يُرسل الطلب تلقائيًا حتى نضيف وسيلة التواصل الرسمية للمتجر.</p><form id="orderForm"><label class="field"><span>الاسم</span><input name="name" required maxlength="70" placeholder="اسمك الكامل"></label><label class="field"><span>رقم الهاتف</span><input name="phone" required inputmode="tel" maxlength="25" placeholder="رقم يمكن التواصل معك عبره"></label><label class="field"><span>الولاية / البلدية</span><input name="city" required maxlength="80" placeholder="مكان الإقامة"></label><label class="field"><span>ملاحظات إضافية (اختياري)</span><textarea name="notes" maxlength="400" placeholder="اللون أو الموديل أو أي تفاصيل أخرى"></textarea></label><button class="btn btn-primary" type="submit">إنشاء ملخص الطلب</button></form><div class="form-hint">سيُنسخ ملخص طلبك لتتمكن من إرساله إلى المتجر بعد تفعيل قناة التواصل.</div></div></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="orderTitle">بيانات الطلب</h3><button class="close-btn" id="modalClose">✕</button></div><p>أدخل بياناتك، وسنفتح واتساب برسالة جاهزة تتضمن تفاصيل طلبك لإرسالها إلينا.</p><form id="orderForm"><label class="field"><span>الاسم</span><input name="name" required maxlength="70" placeholder="اسمك الكامل"></label><label class="field"><span>رقم الهاتف</span><input name="phone" required inputmode="tel" maxlength="25" placeholder="رقم يمكن التواصل معك عبره"></label><label class="field"><span>الولاية / البلدية</span><input name="city" required maxlength="80" placeholder="مكان الإقامة"></label><label class="field"><span>ملاحظات إضافية (اختياري)</span><textarea name="notes" maxlength="400" placeholder="اللون أو الموديل أو أي تفاصيل أخرى"></textarea></label><button class="btn btn-primary" type="submit">إرسال الطلب عبر واتساب</button></form><div class="form-hint">ستفتح محادثة واتساب مع المتجر. راجع الرسالة واضغط إرسال داخل واتساب لتأكيد الطلب.</div></div></div>
   <div class="toast" id="toast"></div>
   <script>
     const catalog={glasses:{name:"نظارات موسكوا"},watches:{name:"ساعات"}};
@@ -116,15 +122,37 @@
     $("checkoutOpen").addEventListener("click",()=>{$("drawerBackdrop").classList.remove("show");$("modalBackdrop").classList.add("show")});
     $("modalClose").addEventListener("click",()=>$("modalBackdrop").classList.remove("show"));
     $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))$("modalBackdrop").classList.remove("show")});
-    $("orderForm").addEventListener("submit",async e=>{
+    $("orderForm").addEventListener("submit",e=>{
       e.preventDefault();
       const data=new FormData(e.currentTarget);
       const lines=Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>"- "+catalog[id].name+" × "+q).join("\n");
-      const msg="طلب من متجر مدى\nالاسم: "+data.get("name")+"\nالهاتف: "+data.get("phone")+"\nالمنطقة: "+data.get("city")+"\nالمنتجات:\n"+lines+"\nملاحظات: "+(data.get("notes")||"لا توجد");
-      try{await navigator.clipboard.writeText(msg);toast("نُسخ ملخص الطلب. أضفنا وسيلة الإرسال قريبًا.");}
-      catch(_){const box=document.createElement("textarea");box.value=msg;document.body.appendChild(box);box.select();document.execCommand("copy");box.remove();toast("نُسخ ملخص الطلب.")}
+      const msg="طلب جديد من متجر مدى\nالاسم: "+data.get("name")+"\nالهاتف: "+data.get("phone")+"\nالمنطقة: "+data.get("city")+"\nالمنتجات:\n"+lines+"\nملاحظات: "+(data.get("notes")||"لا توجد");
+      const whatsappUrl="https://wa.me/213798305234?text="+encodeURIComponent(msg);
+      window.open(whatsappUrl,"_blank","noopener,noreferrer");
       $("modalBackdrop").classList.remove("show");
+      toast("راجع رسالة الطلب في واتساب واضغط إرسال لتأكيدها.");
     });
+    let deferredInstallPrompt=null;
+    const installButton=$("installBtn");
+    window.addEventListener("beforeinstallprompt",event=>{
+      event.preventDefault();
+      deferredInstallPrompt=event;
+      installButton.textContent="تثبيت تطبيق مدى";
+    });
+    installButton.addEventListener("click",async()=>{
+      if(deferredInstallPrompt){
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt=null;
+        installButton.textContent="تثبيت تطبيق مدى";
+      }else{
+        toast("من قائمة المتصفح ⋮ اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");
+      }
+    });
+    window.addEventListener("appinstalled",()=>toast("تم تثبيت متجر مدى على هاتفك بنجاح."));
+    if("serviceWorker" in navigator){
+      window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
     $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
     $("navlinks").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
     $("year").textContent=new Date().getFullYear();renderCart();
