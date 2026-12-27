@@ -61,7 +61,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
   <div class="notice">
     <strong>إعداد الرمز أول مرة فقط</strong>
     من GitHub أنشئ Fine-grained personal access token، واختر مستودع <b>mada-store</b> وحده، واجعل صلاحية <b>Contents: Read and write</b>. لا تمنح صلاحيات أخرى. انسخ الرمز والصقه أدناه. لا تشاركه مع أي شخص.
-    <p style="margin:8px 0 0"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:bold">فتح صفحة إنشاء الرمز في GitHub ↗</a></p>
+    <p style="margin:8px 0 0"><a href="https://github.com/settings/personal-access-tokens/new?name=MADA%20Store%20Owner&description=Manage%20only%20the%20MADA%20store%20catalog&target_name=freddy2000anderson-ship-it&expires_in=90&contents=write" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:bold">فتح صفحة إنشاء الرمز في GitHub ↗</a></p>
   </div>
   <label class="field"><span>رمز GitHub الشخصي</span><input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." /></label>
   <div class="form-actions"><button class="primary" id="connectBtn">التحقق والدخول</button><button class="secondary" id="helpBtn" type="button">كيف أنشئ الرمز؟</button></div>
@@ -306,7 +306,7 @@ async function saveProduct(event){
     }
     const item={
       id,name,category,description:$("description").value.trim(),
-      price,oldPrice,stockStatus:$("stockStatus").value,quantity,
+      price,oldPrice,stockStatus:quantity===0?"out":$("stockStatus").value,quantity,
       published:$("published").value==="true",images:images.slice(0,4)
     };
     if(existing)products=products.map(p=>p.id===id?item:p);
