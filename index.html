@@ -189,7 +189,7 @@
     const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
     function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
     function getProduct(id){return products.find(item=>item.id===id)}
-    function isAvailable(item){return item && item.stockStatus !== "out"}
+    function isAvailable(item){return item && item.stockStatus !== "out" && !(Number.isFinite(Number(item.quantity)) && item.quantity !== null && Number(item.quantity) <= 0)}
     function count(){return Object.values(cart).reduce((sum,quantity)=>sum+quantity,0)}
     function renderProducts(){
       const visible=products.filter(item=>item.published===true);
@@ -210,7 +210,7 @@
         return '<article class="product" data-product="'+esc(item.id)+'">'+
           '<div class="product-gallery" data-gallery="'+esc(item.id)+'">'+
           '<span class="product-tag">'+esc(item.category||"منتجات")+'</span>'+
-          '<span class="stock-pill '+(available?'':'out')+'">'+(available?'متوفر':'نفد المنتج')+'</span>'+
+          '<span class="stock-pill '+(available?'':'out')+'">'+(available?'متوفر'+(item.quantity!==null&&item.quantity!==undefined&&Number.isFinite(Number(item.quantity))?' · المتبقي '+item.quantity:''):'نفد المنتج')+'</span>'+
           (sale?'<span class="sale-pill">خصم '+percent+'٪</span>':'')+
           imageMarkup+
           (images.length>1?'<button class="gallery-arrow gallery-prev" type="button" data-gallery-prev="'+esc(item.id)+'" aria-label="الصورة السابقة">›</button><button class="gallery-arrow gallery-next" type="button" data-gallery-next="'+esc(item.id)+'" aria-label="الصورة التالية">‹</button><div class="gallery-dots">'+images.map((_,i)=>'<button type="button" class="gallery-dot '+(i===0?'active':'')+'" data-gallery-dot="'+esc(item.id)+'" data-index="'+i+'" aria-label="الصورة '+(i+1)+'"></button>').join("")+'</div>':'')+
