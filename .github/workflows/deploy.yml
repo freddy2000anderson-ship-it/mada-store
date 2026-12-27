@@ -27,10 +27,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public storefront only
+        run: |
+          mkdir -p public
+          cp index.html products.json manifest.webmanifest sw.js icon.svg icon.webp public/
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ./public
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
