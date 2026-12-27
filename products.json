@@ -1,0 +1,35 @@
+[
+  {
+    "id": "glasses-moscowa",
+    "name": "نظارات موسكوا",
+    "category": "النظارات",
+    "description": "أضف وصف الموديل ومواصفاته من لوحة تجهيز المنتجات.",
+    "price": null,
+    "oldPrice": null,
+    "stockStatus": "in",
+    "published": false,
+    "images": []
+  },
+  {
+    "id": "watches",
+    "name": "ساعات",
+    "category": "الساعات",
+    "description": "أضف صور الساعة والتفاصيل والسعر من لوحة تجهيز المنتجات.",
+    "price": null,
+    "oldPrice": null,
+    "stockStatus": "in",
+    "published": false,
+    "images": []
+  },
+  {
+    "id": "accessories",
+    "name": "إكسسوارات متنوعة",
+    "category": "الإكسسوارات",
+    "description": "أضف نوع المنتج وصوره ومواصفاته من لوحة تجهيز المنتجات.",
+    "price": null,
+    "oldPrice": null,
+    "stockStatus": "in",
+    "published": false,
+    "images": []
+  }
+]
