@@ -4,264 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10221d">
-<title>إدارة منتجات مدى | MADA</title>
+<title>إدارة مدى | لوحة المالك</title>
 <style>
-:root{--ink:#17241e;--muted:#69766e;--green:#183c31;--green2:#285948;--cream:#f6f7f2;--line:#e0e7df;--gold:#c99b61;--red:#a83d35}
+:root{--ink:#17241e;--muted:#69766e;--green:#183c31;--green2:#285948;--cream:#f6f7f2;--line:#e0e7df;--gold:#c99b61;--red:#a83d35;--shadow:0 12px 35px #10221d0b}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{width:min(1100px,calc(100% - 28px));margin:28px auto 60px}
+.wrap{width:min(1120px,calc(100% - 28px));margin:22px auto 55px}
 header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
 .brand{display:flex;align-items:center;gap:12px}.mark{height:46px;width:46px;border-radius:15px;background:var(--green);color:#f4dfbf;display:grid;place-items:center;font-size:23px;font-weight:bold}.brand strong{font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;direction:ltr}
 h1{font-size:clamp(23px,4vw,32px);margin:8px 0}.sub{color:var(--muted);font-size:13px;margin:0}
-.notice{background:#fff7e9;border:1px solid #f0ddbd;color:#79572d;padding:15px 17px;border-radius:16px;margin:18px 0;font-size:13px}
-.notice strong{display:block;margin-bottom:4px}
-.toolbar,.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;margin:17px 0;box-shadow:0 8px 25px #10221d08}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button,.button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.primary{background:var(--green);color:white}.secondary{background:#eef3ed;color:var(--green);border:1px solid var(--line)}.warm{background:#f4e6d2;color:#634824}.danger{background:#fbebea;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
-.toolbar .muted{font-size:11px;color:var(--muted);margin-right:auto}
-.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:17px;align-items:start}
+button,.button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+button:hover,.button:hover{transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--green);color:white}.secondary{background:#eef3ed;color:var(--green);border:1px solid var(--line)}.warm{background:#f4e6d2;color:#634824}.danger{background:#fbebea;color:var(--red)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}
 h2{font-size:18px;margin:0 0 15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.notice{background:#fff7e9;border:1px solid #f0ddbd;color:#79572d;padding:15px 17px;border-radius:16px;margin:18px 0;font-size:12px}
+.notice strong{display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
 .field{display:block;margin-bottom:13px}.field.full{grid-column:1/-1}.field span{display:block;font-size:12px;font-weight:800;margin-bottom:5px}
 input,textarea,select{width:100%;border:1px solid #dce4dc;border-radius:10px;background:#fff;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);outline:0}
 input:focus,textarea:focus,select:focus{border-color:#7c9b85;box-shadow:0 0 0 3px #eaf1eb}
 textarea{min-height:75px;resize:vertical}
-.checks{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:9px 0}
-.checks label{display:flex;align-items:center;gap:7px;font-size:12px}.checks input{width:auto}
 .hint{font-size:11px;color:var(--muted);margin:5px 0 0}
+.checks{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:9px 0}.checks label{display:flex;align-items:center;gap:7px;font-size:12px}.checks input{width:auto}
 .preview{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.thumb{position:relative;width:76px;height:76px;background:#f1f3ef;border:1px solid var(--line);border-radius:12px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain}
-.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.form-actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.toolbar{margin:15px 0}.toolbar .muted{font-size:11px;color:var(--muted);margin-right:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:17px;align-items:start}
 .products{display:grid;gap:10px}.product{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px}
 .product img{width:58px;height:58px;object-fit:contain;border-radius:9px;background:#f2f4f0;flex:none}
 .product-info{min-width:0;flex:1}.product-info strong{display:block;font-size:13px}.product-info small{display:block;color:var(--muted);font-size:11px}
-.status{display:inline-block;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:bold;margin-top:4px}.published{color:#1b6841;background:#e8f3e9}.draft{color:#7d633d;background:#f8efdf}
+.status{display:inline-block;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:bold;margin-top:4px}.published{color:#1b6841;background:#e8f3e9}.draft{color:#7d633d;background:#f8efdf}.out{color:#a13932;background:#fbe9e7}
 .product-actions{display:flex;gap:6px;flex-wrap:wrap}.product-actions button{padding:7px 9px;font-size:11px}
 .empty{color:var(--muted);text-align:center;padding:24px;border:1px dashed #ced9cf;border-radius:13px;font-size:12px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.step{background:#f4f7f2;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11px;color:#56635b}.step b{display:block;color:var(--green);margin-bottom:4px}
+#loginPanel{max-width:620px;margin:28px auto}
+.lockline{display:flex;align-items:center;gap:10px;color:var(--green);font-size:12px;font-weight:bold}
 footer{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
 #fileInput{display:none}
-@media(max-width:800px){.layout{grid-template-columns:1fr}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{margin-top:15px}.panel,.toolbar{padding:15px}.product{align-items:flex-start}.product-actions{flex-direction:column}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{margin-top:15px}.panel{padding:15px}.product{align-items:flex-start}.product-actions{flex-direction:column}.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><span class="mark">م</span><span><strong>إدارة منتجات مدى</strong><small>M A D A • OWNER TOOL</small></span></div>
-  <a class="button secondary" href="https://freddy2000anderson-ship-it.github.io/mada-store/" target="_blank" rel="noopener">عرض المتجر ↗</a>
+  <div class="brand"><span class="mark">م</span><span><strong>إدارة مدى</strong><small>M A D A • OWNER AREA</small></span></div>
+  <a class="button secondary" href="./" target="_blank" rel="noopener">عرض المتجر ↗</a>
 </header>
-<h1>أضف منتجاتك ورتّب تفاصيلها</h1>
-<p class="sub">أداة محلية لتجهيز ملف المنتجات والصور والأسعار قبل نشرها في المتجر.</p>
+<h1>لوحة التحكم الخاصة بالمتجر</h1>
+<p class="sub">أضف منتجاتك وعدّل الأسعار والصور والمخزون، ثم انشر التغييرات لتظهر مباشرة في واجهة الزبائن.</p>
 
-<div class="notice">
-  <strong>تنبيه مهم بشأن الحماية والنشر</strong>
-  هذه الأداة لا تتصل بحسابك ولا تحفظ التغييرات على الموقع تلقائيًا. بعد تجهيز المنتجات نزّل ملف <b>products.json</b> وارفعه إلى مستودع GitHub من حساب المالك. لذلك لا يستطيع زائر المتجر تغيير المنتجات أو نشر تعديل من هذه الصفحة، كما أن هذه الأداة نفسها غير منشورة ضمن موقع الزبائن.
-</div>
-
-<div class="toolbar">
-  <button class="primary" id="loadOnline">تحميل المنتجات المنشورة</button>
-  <button class="secondary" id="importBtn">استيراد ملف products.json</button>
-  <button class="warm" id="exportBtn">تنزيل products.json المحدّث</button>
-  <a class="button secondary" href="https://raw.githubusercontent.com/freddy2000anderson-ship-it/mada-store/main/products.json" target="_blank" rel="noopener">تنزيل النسخة الحالية ↗</a>
-  <input id="fileInput" type="file" accept="application/json,.json">
-  <span class="muted" id="catalogState">لم يتم تحميل ملف بعد.</span>
-</div>
-
-<div class="layout">
-  <section class="panel">
-    <h2 id="formHeading">إضافة منتج جديد</h2>
-    <form id="productForm">
-      <div class="grid">
-        <label class="field"><span>اسم المنتج *</span><input id="name" required maxlength="90" placeholder="مثال: نظارات موسكوا"></label>
-        <label class="field"><span>القسم *</span><input id="category" required maxlength="45" placeholder="مثال: النظارات"></label>
-        <label class="field full"><span>وصف المنتج ومواصفاته</span><textarea id="description" maxlength="400" placeholder="اكتب وصفًا واضحًا ومختصرًا للمنتج"></textarea></label>
-        <label class="field"><span>السعر الحالي بالدينار الجزائري</span><input id="price" type="number" min="0" step="1" placeholder="مثال: 3500"></label>
-        <label class="field"><span>السعر السابق قبل التخفيض (اختياري)</span><input id="oldPrice" type="number" min="0" step="1" placeholder="مثال: 4500"></label>
-        <label class="field"><span>حالة المخزون</span><select id="stockStatus"><option value="in">متوفر</option><option value="out">نفد المنتج</option></select></label>
-        <label class="field"><span>ظهور المنتج في المتجر</span><select id="published"><option value="false">مسودة — لا يظهر للزوار</option><option value="true">منشور — يظهر للزوار</option></select></label>
-        <label class="field full"><span>صور المنتج (من 1 إلى 4 صور)</span><input id="images" type="file" accept="image/*" multiple><p class="hint">اختر حتى أربع صور. تُضغط الصور تلقائيًا لتقليل حجم ملف النشر.</p></label>
-        <div class="field full">
-          <div class="checks"><label><input type="checkbox" id="replaceImages"> استبدال الصور الحالية بالصور الجديدة</label></div>
-          <div class="preview" id="imagePreview"></div>
-          <p class="hint" id="imageHint">لم تختر صورًا جديدة بعد.</p>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button type="submit" class="primary" id="saveProduct">حفظ المنتج في القائمة</button>
-        <button type="button" class="secondary" id="resetForm">تفريغ الحقول</button>
-      </div>
-    </form>
-  </section>
-
-  <aside class="panel">
-    <h2>قائمة المنتجات</h2>
-    <div id="productList" class="products"><div class="empty">حمّل ملف products.json أو أضف منتجًا جديدًا.</div></div>
-    <div class="hint" style="margin-top:12px" id="productCount">0 منتجات</div>
-  </aside>
-</div>
-
-<section class="panel">
-  <h2>كيف تنشر التعديلات في المتجر؟</h2>
-  <p class="sub">بعد تنزيل ملف products.json من هذه الأداة، استبدل به الملف القديم في مستودع المتجر باستخدام حساب GitHub المالك.</p>
-  <div class="steps">
-    <div class="step"><b>1 — تنزيل الملف</b>اضغط «تنزيل products.json المحدّث» واحفظ الملف في هاتفك أو حاسوبك.</div>
-    <div class="step"><b>2 — فتح المستودع</b>ادخل إلى مستودع mada-store في GitHub بحساب المالك، ثم اختر Add file ← Upload files.</div>
-    <div class="step"><b>3 — اعتماد التحديث</b>ارفع الملف باسم products.json إلى جذر المستودع، وافق على استبدال القديم، ثم اضغط Commit changes.</div>
+<section class="panel" id="loginPanel">
+  <div class="lockline">◈ اتصال آمن بحساب GitHub المالك</div>
+  <h2 style="margin-top:12px">تسجيل دخول المالك</h2>
+  <p class="sub">تستخدم هذه اللوحة رمز وصول خاصًا بمستودع متجر مدى فقط، ولا نرسل الرمز إلا إلى خوادم GitHub.</p>
+  <div class="notice">
+    <strong>إعداد الرمز أول مرة فقط</strong>
+    من GitHub أنشئ Fine-grained personal access token، واختر مستودع <b>mada-store</b> وحده، واجعل صلاحية <b>Contents: Read and write</b>. لا تمنح صلاحيات أخرى. انسخ الرمز والصقه أدناه. لا تشاركه مع أي شخص.
+    <p style="margin:8px 0 0"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:bold">فتح صفحة إنشاء الرمز في GitHub ↗</a></p>
   </div>
-  <p class="hint" style="margin-top:13px">بعد اكتمال نشر GitHub Pages، ستظهر المنتجات المنشورة وصورها وأسعارها للزوار. اترك المنتج «مسودة» ما دام غير جاهز للبيع.</p>
+  <label class="field"><span>رمز GitHub الشخصي</span><input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." /></label>
+  <div class="form-actions"><button class="primary" id="connectBtn">التحقق والدخول</button><button class="secondary" id="helpBtn" type="button">كيف أنشئ الرمز؟</button></div>
+  <p class="hint" id="loginStatus" role="status">لن يُحفظ الرمز في الموقع أو المتصفح. سيبقى في ذاكرة الصفحة الحالية فقط.</p>
 </section>
-<footer>مدى | MADA — أداة إعداد الكتالوج محليًا. لا تدخل هنا كلمات مرور أو مفاتيح وصول.</footer>
+
+<div id="dashboard" hidden>
+  <div class="notice" style="background:#edf5ee;border-color:#d7e8d9;color:#28583b">
+    <strong>تم التحقق من حساب المالك</strong>
+    <span id="ownerLabel"></span> — كل عملية حفظ تُحدّث ملف المنتجات في مستودعك، ثم تنعكس على المتجر العام بعد اكتمال النشر التلقائي.
+  </div>
+  <div class="toolbar">
+    <button class="secondary" id="reloadBtn">تحديث المنتجات</button>
+    <button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+    <span class="muted" id="syncStatus">متصل</span>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2 id="formHeading">إضافة منتج جديد</h2>
+      <form id="productForm">
+        <div class="grid">
+          <label class="field"><span>اسم المنتج *</span><input id="name" required maxlength="90" placeholder="مثال: نظارات موسكوا"></label>
+          <label class="field"><span>القسم *</span><input id="category" required maxlength="45" placeholder="مثال: النظارات"></label>
+          <label class="field full"><span>وصف المنتج ومواصفاته</span><textarea id="description" maxlength="400" placeholder="الموديل، اللون، المقاس، الخامة، الضمان..."></textarea></label>
+          <label class="field"><span>السعر الحالي بالدينار الجزائري</span><input id="price" type="number" min="0" step="1" placeholder="مثال: 3500"></label>
+          <label class="field"><span>السعر السابق قبل التخفيض (اختياري)</span><input id="oldPrice" type="number" min="0" step="1" placeholder="مثال: 4500"></label>
+          <label class="field"><span>حالة المنتج</span><select id="stockStatus"><option value="in">متوفر</option><option value="out">نفد المنتج</option></select></label>
+          <label class="field"><span>الكمية المتاحة (اختياري)</span><input id="quantity" type="number" min="0" step="1" placeholder="مثال: 6"></label>
+          <label class="field"><span>ظهور المنتج</span><select id="published"><option value="false">مسودة — مخفي عن الزوار</option><option value="true">منشور — يظهر للزوار</option></select></label>
+          <label class="field full"><span>صور المنتج (حتى 4 صور)</span><input id="images" type="file" accept="image/*" multiple><p class="hint">اختر حتى أربع صور واضحة. ستُضغط الصور وتُرفع إلى مجلد الصور في مستودعك.</p></label>
+          <div class="field full">
+            <div class="checks"><label><input type="checkbox" id="replaceImages"> استبدال الصور الحالية بالصور الجديدة</label></div>
+            <div class="preview" id="imagePreview"></div>
+            <p class="hint" id="imageHint">لم تختر صورًا جديدة بعد.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="saveProduct">حفظ ونشر التغييرات</button>
+          <button type="button" class="secondary" id="resetForm">تفريغ الحقول</button>
+        </div>
+      </form>
+    </section>
+    <aside class="panel">
+      <h2>منتجات المتجر</h2>
+      <div id="productList" class="products"><div class="empty">جارٍ تحميل المنتجات…</div></div>
+      <div class="hint" style="margin-top:12px" id="productCount">0 منتج</div>
+    </aside>
+  </div>
+  <section class="panel">
+    <h2>طريقة العمل</h2>
+    <div class="steps">
+      <div class="step"><b>1 — أضف المنتج</b>اكتب الاسم والقسم والوصف، وأدخل السعر الحالي والسابق عند التخفيض.</div>
+      <div class="step"><b>2 — أرفق الصور والمخزون</b>اختر حتى أربع صور، وحدد التوفر والكمية، واجعل المنتج مسودة أو منشورًا.</div>
+      <div class="step"><b>3 — احفظ</b>تُرفع الصور وتُحفظ بيانات المنتج في المستودع تلقائيًا، ثم تظهر المنتجات المنشورة للزبائن.</div>
+    </div>
+    <p class="hint" style="margin-top:13px">ملاحظة: GitHub Pages يستضيف واجهة العرض فقط، ويقوم مستودع GitHub بحفظ الكتالوج والصور. يحتاج النشر العام إلى بضع لحظات بعد الحفظ.</p>
+  </section>
+</div>
+<footer>مدى | MADA — لا تشارك رمز GitHub الشخصي مع أي شخص. سجّل الخروج عند استخدام جهاز مشترك.</footer>
 </div>
 
 <script>
 (function(){
-  "use strict";
-  const RAW_URL="https://raw.githubusercontent.com/freddy2000anderson-ship-it/mada-store/main/products.json";
-  let items=[];
-  let editingId=null;
-  let pendingImages=[];
-  const $=id=>document.getElementById(id);
-  const escapeHtml=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const money=value=>new Intl.NumberFormat("ar-DZ",{maximumFractionDigits:0}).format(value)+" دج";
-  function setState(message){$("catalogState").textContent=message}
-  function uid(){return "mada-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
-  function discount(item){
-    const old=Number(item.oldPrice),now=Number(item.price);
-    return old>now&&now>0?Math.round((old-now)/old*100):0;
+"use strict";
+const OWNER="freddy2000anderson-ship-it",REPO="mada-store",BRANCH="main";
+const API="https://api.github.com";
+let token="",catalogSha="",products=[],editingId=null,pendingFiles=[],busy=false;
+const $=id=>document.getElementById(id);
+const html=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=value=>new Intl.NumberFormat("ar-DZ",{maximumFractionDigits:0}).format(value)+" دج";
+function status(message){$("syncStatus").textContent=message}
+function setBusy(value){busy=value;document.querySelectorAll("button").forEach(b=>b.disabled=value)}
+async function github(path,options={}){
+  const response=await fetch(API+path,{...options,headers:{
+    "Accept":"application/vnd.github+json",
+    "Authorization":"Bearer "+token,
+    "X-GitHub-Api-Version":"2022-11-28",
+    ...(options.body?{"Content-Type":"application/json"}:{}),
+    ...(options.headers||{})
+  }});
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok){
+    const error=new Error(body.message||("GitHub API error "+response.status));
+    error.status=response.status;throw error;
   }
-  async function compressImage(file){
-    if(!file.type.startsWith("image/"))throw new Error("أحد الملفات المختارة ليس صورة.");
-    let bitmap;
-    if("createImageBitmap" in window) bitmap=await createImageBitmap(file);
-    else bitmap=await new Promise((resolve,reject)=>{
-      const img=new Image(),url=URL.createObjectURL(file);
-      img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
-      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("تعذرت قراءة إحدى الصور."))};
-      img.src=url;
-    });
-    const max=1100,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
-    if(bitmap.close)bitmap.close();
-    const webp=canvas.toDataURL("image/webp",.76);
-    return webp.startsWith("data:image/webp")?webp:canvas.toDataURL("image/jpeg",.78);
-  }
-  function previewImages(images){
-    $("imagePreview").innerHTML=(images||[]).map(src=>'<div class="thumb"><img src="'+src+'" alt="معاينة صورة المنتج"></div>').join("");
-    $("imageHint").textContent=images&&images.length?images.length+" صورة جاهزة (الحد الأقصى 4).":"لم تختر صورًا جديدة بعد.";
-  }
-  function renderList(){
-    const host=$("productList");
-    if(!items.length)host.innerHTML='<div class="empty">لا توجد منتجات في القائمة بعد.</div>';
-    else host.innerHTML=items.map(item=>{
-      const img=(item.images&&item.images[0])||"";
-      const price=Number(item.price)>0?money(Number(item.price)):"السعر عند الطلب";
-      const promo=discount(item);
-      return '<div class="product"><img src="'+(img||"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=")+'" alt=""><div class="product-info"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.category||"")+' · '+price+(promo?" · خصم "+promo+"٪":"")+' · '+((item.images||[]).length)+' صور</small><span class="status '+(item.published?"published":"draft")+'">'+(item.published?"منشور للزوار":"مسودة مخفية")+'</span> <span class="status '+(item.stockStatus==="out"?"draft":"published")+'">'+(item.stockStatus==="out"?"نفد المنتج":"متوفر")+'</span></div><div class="product-actions"><button class="secondary" type="button" data-edit="'+escapeHtml(item.id)+'">تعديل</button><button class="danger" type="button" data-delete="'+escapeHtml(item.id)+'">حذف</button></div></div>';
-    }).join("");
-    $("productCount").textContent=items.length+" منتج";
-    host.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editItem(button.dataset.edit)));
-    host.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteItem(button.dataset.delete)));
-  }
-  function resetForm(){
-    editingId=null;pendingImages=[];
-    $("productForm").reset();$("published").value="false";$("stockStatus").value="in";
-    $("formHeading").textContent="إضافة منتج جديد";$("saveProduct").textContent="حفظ المنتج في القائمة";
-    $("images").value="";previewImages([]);
-  }
-  function editItem(id){
-    const item=items.find(value=>value.id===id);if(!item)return;
-    editingId=id;pendingImages=[];
-    $("name").value=item.name||"";$("category").value=item.category||"";
-    $("description").value=item.description||"";
-    $("price").value=item.price==null?"":item.price;
-    $("oldPrice").value=item.oldPrice==null?"":item.oldPrice;
-    $("stockStatus").value=item.stockStatus||"in";
-    $("published").value=item.published?"true":"false";
-    $("images").value="";$("replaceImages").checked=false;
-    $("formHeading").textContent="تعديل المنتج";$("saveProduct").textContent="حفظ التعديلات";
-    previewImages(item.images||[]);
-    $("imageHint").textContent="الصور الحالية: "+((item.images||[]).length)+" — اختر صورًا إضافية أو فعّل استبدال الصور.";
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-  function deleteItem(id){
-    const item=items.find(value=>value.id===id);if(!item)return;
-    if(!confirm("هل تريد حذف المنتج «"+item.name+"» من ملف الكتالوج؟"))return;
-    items=items.filter(value=>value.id!==id);renderList();
-    if(editingId===id)resetForm();
-    setState("تم حذف المنتج من القائمة المحلية؛ نزّل الملف لنشر الحذف.");
-  }
-  $("images").addEventListener("change",async event=>{
-    const files=Array.from(event.target.files||[]);
-    if(files.length>4){alert("اختر أربع صور كحد أقصى في المرة الواحدة.");event.target.value="";return;}
-    try{
-      $("imageHint").textContent="جارٍ تجهيز الصور وضغطها…";
-      pendingImages=await Promise.all(files.map(compressImage));
-      const current=items.find(item=>item.id===editingId);
-      const combined=$("replaceImages").checked?pendingImages:((current&&current.images)||[]).concat(pendingImages);
-      previewImages(combined.slice(0,4));
-      $("imageHint").textContent="تم تجهيز "+pendingImages.length+" صورة جديدة.";
-    }catch(error){alert(error.message||"حدث خطأ أثناء معالجة الصور.");pendingImages=[];previewImages([]);}
+  return body;
+}
+function utf8ToBase64(value){
+  const bytes=new TextEncoder().encode(value);let binary="";
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(binary);
+}
+function base64ToUtf8(value){
+  const binary=atob(value.replace(/\s/g,""));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+async function readCatalog(){
+  const file=await github("/repos/"+OWNER+"/"+REPO+"/contents/products.json?ref="+BRANCH);
+  catalogSha=file.sha;
+  const data=JSON.parse(base64ToUtf8(file.content));
+  if(!Array.isArray(data))throw new Error("ملف المنتجات غير صالح.");
+  products=data;renderList();return products;
+}
+async function writeCatalog(message){
+  const body={message:message||"Update MADA product catalog",branch:BRANCH,sha:catalogSha,content:utf8ToBase64(JSON.stringify(products,null,2)+"\n")};
+  const result=await github("/repos/"+OWNER+"/"+REPO+"/contents/products.json",{method:"PUT",body:JSON.stringify(body)});
+  catalogSha=result.content.sha;
+}
+async function uploadImage(dataUrl,path){
+  const base64=dataUrl.split(",")[1];
+  const result=await github("/repos/"+OWNER+"/"+REPO+"/contents/"+path,{
+    method:"PUT",
+    body:JSON.stringify({message:"Add product image",branch:BRANCH,content:base64})
   });
-  $("replaceImages").addEventListener("change",()=>{
-    const current=items.find(item=>item.id===editingId);
-    const imgs=$("replaceImages").checked?pendingImages:((current&&current.images)||[]).concat(pendingImages);
-    previewImages(imgs.slice(0,4));
-  });
-  $("productForm").addEventListener("submit",event=>{
-    event.preventDefault();
-    const name=$("name").value.trim(),category=$("category").value.trim();
-    if(!name||!category){alert("أدخل اسم المنتج والقسم.");return;}
-    const price=$("price").value.trim()===""?null:Number($("price").value);
-    const oldRaw=$("oldPrice").value.trim(),oldPrice=oldRaw===""?null:Number(oldRaw);
-    if(price!==null&&(!Number.isFinite(price)||price<0)){alert("تحقق من السعر الحالي.");return;}
-    if(oldPrice!==null&&(!Number.isFinite(oldPrice)||oldPrice<0)){alert("تحقق من السعر السابق.");return;}
-    const existing=items.find(item=>item.id===editingId);
-    const oldImages=existing&&Array.isArray(existing.images)?existing.images:[];
-    let images=$("replaceImages").checked?pendingImages:oldImages.concat(pendingImages);
-    images=images.slice(0,4);
+  return "https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+path+"?v="+result.commit.sha.slice(0,8);
+}
+async function compressImage(file){
+  if(!file.type.startsWith("image/"))throw new Error("أحد الملفات المختارة ليس صورة.");
+  const bitmap=await createImageBitmap(file);
+  const max=1100,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  const result=canvas.toDataURL("image/webp",.76);
+  return result.startsWith("data:image/webp")?result:canvas.toDataURL("image/jpeg",.78);
+}
+async function connect(){
+  const candidate=$("tokenInput").value.trim();
+  if(!candidate){$("loginStatus").textContent="أدخل رمز GitHub أولًا.";return;}
+  $("connectBtn").disabled=true;$("loginStatus").textContent="جارٍ التحقق من صلاحية الرمز وحساب المالك…";
+  token=candidate;
+  try{
+    const user=await github("/user");
+    if(user.login.toLowerCase()!==OWNER.toLowerCase())throw new Error("هذا الرمز يعود إلى حساب "+user.login+" وليس حساب مالك المستودع المطلوب.");
+    const repo=await github("/repos/"+OWNER+"/"+REPO);
+    if(repo.default_branch!==BRANCH)throw new Error("الفرع الافتراضي للمستودع تغير. أوقفنا الاتصال لحماية البيانات.");
+    await readCatalog();
+    $("tokenInput").value="";
+    $("loginPanel").hidden=true;$("dashboard").hidden=false;
+    $("ownerLabel").textContent="تم تسجيل الدخول باسم "+user.login;
+    status("متصل — آخر تحميل ناجح");
+  }catch(error){
+    token="";
+    $("loginStatus").textContent="تعذر الدخول: "+error.message+" — تحقق من الرمز وصلاحية Contents: Read and write.";
+  }finally{$("connectBtn").disabled=false;}
+}
+$("connectBtn").addEventListener("click",connect);
+$("tokenInput").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+$("helpBtn").addEventListener("click",()=>alert("في GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختر حسابك، ثم مستودع mada-store فقط، واجعل Contents على Read and write. لا تمنح أي صلاحية أخرى، وحدد تاريخ انتهاء مناسبًا. انسخ الرمز مرة واحدة والصقه هنا."));
+$("reloadBtn").addEventListener("click",async()=>{if(busy)return;setBusy(true);try{status("جارٍ تحديث الكتالوج…");await readCatalog();status("تم تحديث المنتجات.");}catch(e){status("تعذر التحديث: "+e.message);}finally{setBusy(false);}});
+$("logoutBtn").addEventListener("click",()=>{token="";catalogSha="";products=[];resetForm();$("dashboard").hidden=true;$("loginPanel").hidden=false;$("loginStatus").textContent="تم تسجيل الخروج. أدخل الرمز عند الحاجة.";$("productList").innerHTML='<div class="empty">سجّل الدخول لتحميل المنتجات.</div>';});
+function renderPreview(urls){
+  $("imagePreview").innerHTML=(urls||[]).map(url=>'<div class="thumb"><img src="'+url+'" alt="معاينة صورة المنتج"></div>').join("");
+}
+function renderList(){
+  const host=$("productList");
+  if(!products.length)host.innerHTML='<div class="empty">لا توجد منتجات بعد. أضف أول منتج من النموذج.</div>';
+  else host.innerHTML=products.map(item=>{
+    const img=(item.images&&item.images[0])||"";
+    const price=Number(item.price)>0?money(Number(item.price)):"السعر عند الطلب";
+    const old=Number(item.oldPrice),now=Number(item.price),sale=old>now&&now>0;
+    return '<div class="product"><img src="'+(img||"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=")+'" alt=""><div class="product-info"><strong>'+html(item.name)+'</strong><small>'+html(item.category||"")+' · '+price+(sale?" · قبل التخفيض "+money(old):"")+' · '+((item.images||[]).length)+' صور</small><span class="status '+(item.published?"published":"draft")+'">'+(item.published?"منشور":"مسودة مخفية")+'</span> <span class="status '+(item.stockStatus==="out"?"out":"published")+'">'+(item.stockStatus==="out"?"نفد المنتج":"متوفر")+'</span></div><div class="product-actions"><button class="secondary" type="button" data-edit="'+html(item.id)+'">تعديل</button><button class="danger" type="button" data-delete="'+html(item.id)+'">حذف</button></div></div>';
+  }).join("");
+  $("productCount").textContent=products.length+" منتج";
+  host.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editItem(button.dataset.edit)));
+  host.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteItem(button.dataset.delete)));
+}
+function resetForm(){
+  editingId=null;pendingFiles=[];
+  $("productForm").reset();$("published").value="false";$("stockStatus").value="in";
+  $("formHeading").textContent="إضافة منتج جديد";$("saveProduct").textContent="حفظ ونشر التغييرات";
+  $("images").value="";$("replaceImages").checked=false;renderPreview([]);
+  $("imageHint").textContent="لم تختر صورًا جديدة بعد.";
+}
+function editItem(id){
+  const item=products.find(p=>p.id===id);if(!item)return;
+  editingId=id;pendingFiles=[];
+  $("name").value=item.name||"";$("category").value=item.category||"";
+  $("description").value=item.description||"";$("price").value=item.price??"";
+  $("oldPrice").value=item.oldPrice??"";$("stockStatus").value=item.stockStatus||"in";
+  $("quantity").value=item.quantity??"";$("published").value=item.published?"true":"false";
+  $("images").value="";$("replaceImages").checked=false;
+  $("formHeading").textContent="تعديل المنتج";$("saveProduct").textContent="حفظ التعديلات";
+  renderPreview(item.images||[]);
+  $("imageHint").textContent="الصور الحالية: "+((item.images||[]).length)+" — اختر صورًا جديدة للإضافة أو استبدال الصور.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function deleteItem(id){
+  const item=products.find(p=>p.id===id);if(!item||busy)return;
+  if(!confirm("هل تريد حذف المنتج «"+item.name+"» من المتجر؟"))return;
+  setBusy(true);
+  try{
+    products=products.filter(p=>p.id!==id);
+    status("جارٍ حذف المنتج وحفظ الكتالوج…");
+    await writeCatalog("Remove product: "+item.name);
+    renderList();if(editingId===id)resetForm();
+    status("تم حذف المنتج من المتجر.");
+  }catch(e){status("لم يكتمل الحذف: "+e.message);await readCatalog().catch(()=>{});}
+  finally{setBusy(false);}
+}
+$("images").addEventListener("change",async event=>{
+  const files=Array.from(event.target.files||[]);
+  if(files.length>4){alert("اختر أربع صور كحد أقصى.");event.target.value="";return;}
+  pendingFiles=files;
+  const current=products.find(p=>p.id===editingId);
+  const currentImages=$("replaceImages").checked?[]:((current&&current.images)||[]);
+  $("imageHint").textContent=files.length+" صور جديدة جاهزة للرفع بعد الضغط على حفظ.";
+  renderPreview(currentImages.concat(files.map(f=>URL.createObjectURL(f))).slice(0,4));
+});
+$("replaceImages").addEventListener("change",()=>{
+  const current=products.find(p=>p.id===editingId);
+  const urls=$("replaceImages").checked?[]:((current&&current.images)||[]);
+  renderPreview(urls.concat(pendingFiles.map(f=>URL.createObjectURL(f))).slice(0,4));
+});
+async function saveProduct(event){
+  event.preventDefault();if(busy)return;
+  const name=$("name").value.trim(),category=$("category").value.trim();
+  if(!name||!category){alert("أدخل اسم المنتج والقسم.");return;}
+  const price=$("price").value.trim()===""?null:Number($("price").value);
+  const oldRaw=$("oldPrice").value.trim(),oldPrice=oldRaw===""?null:Number(oldRaw);
+  const quantityRaw=$("quantity").value.trim(),quantity=quantityRaw===""?null:Number(quantityRaw);
+  if(price!==null&&(!Number.isFinite(price)||price<0)){alert("تحقق من السعر الحالي.");return;}
+  if(oldPrice!==null&&(!Number.isFinite(oldPrice)||oldPrice<0)){alert("تحقق من السعر السابق.");return;}
+  if(quantity!==null&&(!Number.isInteger(quantity)||quantity<0)){alert("أدخل كمية صحيحة أو اترك الحقل فارغًا.");return;}
+  if(oldPrice!==null&&price!==null&&oldPrice<=price){alert("السعر السابق يجب أن يكون أعلى من السعر الحالي ليظهر التخفيض.");return;}
+  const existing=products.find(p=>p.id===editingId);
+  const id=editingId||("mada-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7));
+  setBusy(true);
+  try{
+    status("جارٍ تجهيز الصور ورفعها إلى مستودع المتجر…");
+    const currentImages=existing&&Array.isArray(existing.images)?existing.images:[];
+    let images=$("replaceImages").checked?[]:currentImages.slice();
+    const remaining=4-images.length;
+    if(pendingFiles.length>remaining)throw new Error("عدد الصور سيتجاوز أربع صور. فعّل استبدال الصور أو اختر صورًا أقل.");
+    for(let i=0;i<pendingFiles.length;i++){
+      status("رفع الصورة "+(i+1)+" من "+pendingFiles.length+"…");
+      const data=await compressImage(pendingFiles[i]);
+      const ext=data.startsWith("data:image/webp")?"webp":"jpg";
+      const path="product-images/"+id+"-"+Date.now()+"-"+i+"."+ext;
+      images.push(await uploadImage(data,path));
+    }
     const item={
-      id:editingId||uid(),name:name,category:category,
-      description:$("description").value.trim(),
-      price:price,oldPrice:oldPrice,
-      stockStatus:$("stockStatus").value,
-      published:$("published").value==="true",
-      images:images
+      id,name,category,description:$("description").value.trim(),
+      price,oldPrice,stockStatus:$("stockStatus").value,quantity,
+      published:$("published").value==="true",images:images.slice(0,4)
     };
-    if(existing)items=items.map(value=>value.id===editingId?item:value);
-    else items.unshift(item);
-    renderList();resetForm();
-    setState("تم الحفظ محليًا. نزّل products.json لنشر التعديلات.");
-  });
-  $("resetForm").addEventListener("click",resetForm);
-  async function loadJsonFile(file){
-    const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed))throw new Error("يجب أن يحتوي الملف على قائمة منتجات بصيغة JSON.");
-    items=parsed;renderList();resetForm();setState("تم تحميل "+items.length+" منتج من الملف.");
-  }
-  $("importBtn").addEventListener("click",()=>$("fileInput").click());
-  $("fileInput").addEventListener("change",async event=>{
-    const file=event.target.files&&event.target.files[0];if(!file)return;
-    try{await loadJsonFile(file)}catch(error){alert(error.message||"تعذر قراءة الملف.");}
-    event.target.value="";
-  });
-  $("loadOnline").addEventListener("click",async()=>{
-    setState("جارٍ تحميل ملف المتجر…");
-    try{
-      const response=await fetch(RAW_URL+"?v="+Date.now(),{cache:"no-store"});
-      if(!response.ok)throw new Error("لم نتمكن من الوصول إلى ملف المنتجات المنشور.");
-      await loadJsonFile({text:()=>response.text()});
-    }catch(error){setState("تعذر التحميل التلقائي؛ استخدم استيراد ملف products.json.");alert(error.message||"تعذر تحميل المنتجات.");}
-  });
-  $("exportBtn").addEventListener("click",()=>{
-    const blob=new Blob([JSON.stringify(items,null,2)+"\n"],{type:"application/json;charset=utf-8"});
-    const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="products.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-    setState("تم تجهيز products.json للتنزيل. ارفعه إلى مستودع GitHub من حساب المالك.");
-  });
-  renderList();
+    if(existing)products=products.map(p=>p.id===id?item:p);
+    else products.unshift(item);
+    status("جارٍ حفظ بيانات المنتج في الكتالوج…");
+    await writeCatalog((existing?"Update product: ":"Add product: ")+name);
+    renderList();resetForm();status("تم الحفظ بنجاح. سيظهر المنتج في المتجر بعد اكتمال النشر.");
+  }catch(error){
+    status("لم يكتمل الحفظ: "+error.message);
+    try{await readCatalog();}catch(_){}
+    alert("تعذر إكمال الحفظ.\n"+error.message+"\nتحقق من الاتصال وصلاحية Contents: Read and write، ثم أعد المحاولة.");
+  }finally{setBusy(false);}
+}
+$("productForm").addEventListener("submit",saveProduct);
+$("resetForm").addEventListener("click",resetForm);
 })();
 </script>
 </body>
