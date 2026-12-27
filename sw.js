@@ -1,5 +1,5 @@
-const CACHE_NAME = "mada-store-v3";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon.webp"];
+const CACHE_NAME = "mada-store-v4";
+const APP_SHELL = ["./", "./index.html", "./products.json", "./manifest.webmanifest", "./icon.svg", "./icon.webp"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
