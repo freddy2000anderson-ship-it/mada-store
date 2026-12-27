@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10221d">
+<title>إدارة منتجات مدى | MADA</title>
+<style>
+:root{--ink:#17241e;--muted:#69766e;--green:#183c31;--green2:#285948;--cream:#f6f7f2;--line:#e0e7df;--gold:#c99b61;--red:#a83d35}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{width:min(1100px,calc(100% - 28px));margin:28px auto 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.mark{height:46px;width:46px;border-radius:15px;background:var(--green);color:#f4dfbf;display:grid;place-items:center;font-size:23px;font-weight:bold}.brand strong{font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;direction:ltr}
+h1{font-size:clamp(23px,4vw,32px);margin:8px 0}.sub{color:var(--muted);font-size:13px;margin:0}
+.notice{background:#fff7e9;border:1px solid #f0ddbd;color:#79572d;padding:15px 17px;border-radius:16px;margin:18px 0;font-size:13px}
+.notice strong{display:block;margin-bottom:4px}
+.toolbar,.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;margin:17px 0;box-shadow:0 8px 25px #10221d08}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--green);color:white}.secondary{background:#eef3ed;color:var(--green);border:1px solid var(--line)}.warm{background:#f4e6d2;color:#634824}.danger{background:#fbebea;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.toolbar .muted{font-size:11px;color:var(--muted);margin-right:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:17px;align-items:start}
+h2{font-size:18px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:block;margin-bottom:13px}.field.full{grid-column:1/-1}.field span{display:block;font-size:12px;font-weight:800;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #dce4dc;border-radius:10px;background:#fff;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);outline:0}
+input:focus,textarea:focus,select:focus{border-color:#7c9b85;box-shadow:0 0 0 3px #eaf1eb}
+textarea{min-height:75px;resize:vertical}
+.checks{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:9px 0}
+.checks label{display:flex;align-items:center;gap:7px;font-size:12px}.checks input{width:auto}
+.hint{font-size:11px;color:var(--muted);margin:5px 0 0}
+.preview{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.thumb{position:relative;width:76px;height:76px;background:#f1f3ef;border:1px solid var(--line);border-radius:12px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.products{display:grid;gap:10px}.product{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px}
+.product img{width:58px;height:58px;object-fit:contain;border-radius:9px;background:#f2f4f0;flex:none}
+.product-info{min-width:0;flex:1}.product-info strong{display:block;font-size:13px}.product-info small{display:block;color:var(--muted);font-size:11px}
+.status{display:inline-block;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:bold;margin-top:4px}.published{color:#1b6841;background:#e8f3e9}.draft{color:#7d633d;background:#f8efdf}
+.product-actions{display:flex;gap:6px;flex-wrap:wrap}.product-actions button{padding:7px 9px;font-size:11px}
+.empty{color:var(--muted);text-align:center;padding:24px;border:1px dashed #ced9cf;border-radius:13px;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.step{background:#f4f7f2;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11px;color:#56635b}.step b{display:block;color:var(--green);margin-bottom:4px}
+footer{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
+#fileInput{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{margin-top:15px}.panel,.toolbar{padding:15px}.product{align-items:flex-start}.product-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="mark">م</span><span><strong>إدارة منتجات مدى</strong><small>M A D A • OWNER TOOL</small></span></div>
+  <a class="button secondary" href="https://freddy2000anderson-ship-it.github.io/mada-store/" target="_blank" rel="noopener">عرض المتجر ↗</a>
+</header>
+<h1>أضف منتجاتك ورتّب تفاصيلها</h1>
+<p class="sub">أداة محلية لتجهيز ملف المنتجات والصور والأسعار قبل نشرها في المتجر.</p>
+
+<div class="notice">
+  <strong>تنبيه مهم بشأن الحماية والنشر</strong>
+  هذه الأداة لا تتصل بحسابك ولا تحفظ التغييرات على الموقع تلقائيًا. بعد تجهيز المنتجات نزّل ملف <b>products.json</b> وارفعه إلى مستودع GitHub من حساب المالك. لذلك لا يستطيع زائر المتجر تغيير المنتجات أو نشر تعديل من هذه الصفحة، كما أن هذه الأداة نفسها غير منشورة ضمن موقع الزبائن.
+</div>
+
+<div class="toolbar">
+  <button class="primary" id="loadOnline">تحميل المنتجات المنشورة</button>
+  <button class="secondary" id="importBtn">استيراد ملف products.json</button>
+  <button class="warm" id="exportBtn">تنزيل products.json المحدّث</button>
+  <a class="button secondary" href="https://raw.githubusercontent.com/freddy2000anderson-ship-it/mada-store/main/products.json" target="_blank" rel="noopener">تنزيل النسخة الحالية ↗</a>
+  <input id="fileInput" type="file" accept="application/json,.json">
+  <span class="muted" id="catalogState">لم يتم تحميل ملف بعد.</span>
+</div>
+
+<div class="layout">
+  <section class="panel">
+    <h2 id="formHeading">إضافة منتج جديد</h2>
+    <form id="productForm">
+      <div class="grid">
+        <label class="field"><span>اسم المنتج *</span><input id="name" required maxlength="90" placeholder="مثال: نظارات موسكوا"></label>
+        <label class="field"><span>القسم *</span><input id="category" required maxlength="45" placeholder="مثال: النظارات"></label>
+        <label class="field full"><span>وصف المنتج ومواصفاته</span><textarea id="description" maxlength="400" placeholder="اكتب وصفًا واضحًا ومختصرًا للمنتج"></textarea></label>
+        <label class="field"><span>السعر الحالي بالدينار الجزائري</span><input id="price" type="number" min="0" step="1" placeholder="مثال: 3500"></label>
+        <label class="field"><span>السعر السابق قبل التخفيض (اختياري)</span><input id="oldPrice" type="number" min="0" step="1" placeholder="مثال: 4500"></label>
+        <label class="field"><span>حالة المخزون</span><select id="stockStatus"><option value="in">متوفر</option><option value="out">نفد المنتج</option></select></label>
+        <label class="field"><span>ظهور المنتج في المتجر</span><select id="published"><option value="false">مسودة — لا يظهر للزوار</option><option value="true">منشور — يظهر للزوار</option></select></label>
+        <label class="field full"><span>صور المنتج (من 1 إلى 4 صور)</span><input id="images" type="file" accept="image/*" multiple><p class="hint">اختر حتى أربع صور. تُضغط الصور تلقائيًا لتقليل حجم ملف النشر.</p></label>
+        <div class="field full">
+          <div class="checks"><label><input type="checkbox" id="replaceImages"> استبدال الصور الحالية بالصور الجديدة</label></div>
+          <div class="preview" id="imagePreview"></div>
+          <p class="hint" id="imageHint">لم تختر صورًا جديدة بعد.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary" id="saveProduct">حفظ المنتج في القائمة</button>
+        <button type="button" class="secondary" id="resetForm">تفريغ الحقول</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <h2>قائمة المنتجات</h2>
+    <div id="productList" class="products"><div class="empty">حمّل ملف products.json أو أضف منتجًا جديدًا.</div></div>
+    <div class="hint" style="margin-top:12px" id="productCount">0 منتجات</div>
+  </aside>
+</div>
+
+<section class="panel">
+  <h2>كيف تنشر التعديلات في المتجر؟</h2>
+  <p class="sub">بعد تنزيل ملف products.json من هذه الأداة، استبدل به الملف القديم في مستودع المتجر باستخدام حساب GitHub المالك.</p>
+  <div class="steps">
+    <div class="step"><b>1 — تنزيل الملف</b>اضغط «تنزيل products.json المحدّث» واحفظ الملف في هاتفك أو حاسوبك.</div>
+    <div class="step"><b>2 — فتح المستودع</b>ادخل إلى مستودع mada-store في GitHub بحساب المالك، ثم اختر Add file ← Upload files.</div>
+    <div class="step"><b>3 — اعتماد التحديث</b>ارفع الملف باسم products.json إلى جذر المستودع، وافق على استبدال القديم، ثم اضغط Commit changes.</div>
+  </div>
+  <p class="hint" style="margin-top:13px">بعد اكتمال نشر GitHub Pages، ستظهر المنتجات المنشورة وصورها وأسعارها للزوار. اترك المنتج «مسودة» ما دام غير جاهز للبيع.</p>
+</section>
+<footer>مدى | MADA — أداة إعداد الكتالوج محليًا. لا تدخل هنا كلمات مرور أو مفاتيح وصول.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const RAW_URL="https://raw.githubusercontent.com/freddy2000anderson-ship-it/mada-store/main/products.json";
+  let items=[];
+  let editingId=null;
+  let pendingImages=[];
+  const $=id=>document.getElementById(id);
+  const escapeHtml=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money=value=>new Intl.NumberFormat("ar-DZ",{maximumFractionDigits:0}).format(value)+" دج";
+  function setState(message){$("catalogState").textContent=message}
+  function uid(){return "mada-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
+  function discount(item){
+    const old=Number(item.oldPrice),now=Number(item.price);
+    return old>now&&now>0?Math.round((old-now)/old*100):0;
+  }
+  async function compressImage(file){
+    if(!file.type.startsWith("image/"))throw new Error("أحد الملفات المختارة ليس صورة.");
+    let bitmap;
+    if("createImageBitmap" in window) bitmap=await createImageBitmap(file);
+    else bitmap=await new Promise((resolve,reject)=>{
+      const img=new Image(),url=URL.createObjectURL(file);
+      img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("تعذرت قراءة إحدى الصور."))};
+      img.src=url;
+    });
+    const max=1100,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+    if(bitmap.close)bitmap.close();
+    const webp=canvas.toDataURL("image/webp",.76);
+    return webp.startsWith("data:image/webp")?webp:canvas.toDataURL("image/jpeg",.78);
+  }
+  function previewImages(images){
+    $("imagePreview").innerHTML=(images||[]).map(src=>'<div class="thumb"><img src="'+src+'" alt="معاينة صورة المنتج"></div>').join("");
+    $("imageHint").textContent=images&&images.length?images.length+" صورة جاهزة (الحد الأقصى 4).":"لم تختر صورًا جديدة بعد.";
+  }
+  function renderList(){
+    const host=$("productList");
+    if(!items.length)host.innerHTML='<div class="empty">لا توجد منتجات في القائمة بعد.</div>';
+    else host.innerHTML=items.map(item=>{
+      const img=(item.images&&item.images[0])||"";
+      const price=Number(item.price)>0?money(Number(item.price)):"السعر عند الطلب";
+      const promo=discount(item);
+      return '<div class="product"><img src="'+(img||"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=")+'" alt=""><div class="product-info"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.category||"")+' · '+price+(promo?" · خصم "+promo+"٪":"")+' · '+((item.images||[]).length)+' صور</small><span class="status '+(item.published?"published":"draft")+'">'+(item.published?"منشور للزوار":"مسودة مخفية")+'</span> <span class="status '+(item.stockStatus==="out"?"draft":"published")+'">'+(item.stockStatus==="out"?"نفد المنتج":"متوفر")+'</span></div><div class="product-actions"><button class="secondary" type="button" data-edit="'+escapeHtml(item.id)+'">تعديل</button><button class="danger" type="button" data-delete="'+escapeHtml(item.id)+'">حذف</button></div></div>';
+    }).join("");
+    $("productCount").textContent=items.length+" منتج";
+    host.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editItem(button.dataset.edit)));
+    host.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteItem(button.dataset.delete)));
+  }
+  function resetForm(){
+    editingId=null;pendingImages=[];
+    $("productForm").reset();$("published").value="false";$("stockStatus").value="in";
+    $("formHeading").textContent="إضافة منتج جديد";$("saveProduct").textContent="حفظ المنتج في القائمة";
+    $("images").value="";previewImages([]);
+  }
+  function editItem(id){
+    const item=items.find(value=>value.id===id);if(!item)return;
+    editingId=id;pendingImages=[];
+    $("name").value=item.name||"";$("category").value=item.category||"";
+    $("description").value=item.description||"";
+    $("price").value=item.price==null?"":item.price;
+    $("oldPrice").value=item.oldPrice==null?"":item.oldPrice;
+    $("stockStatus").value=item.stockStatus||"in";
+    $("published").value=item.published?"true":"false";
+    $("images").value="";$("replaceImages").checked=false;
+    $("formHeading").textContent="تعديل المنتج";$("saveProduct").textContent="حفظ التعديلات";
+    previewImages(item.images||[]);
+    $("imageHint").textContent="الصور الحالية: "+((item.images||[]).length)+" — اختر صورًا إضافية أو فعّل استبدال الصور.";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function deleteItem(id){
+    const item=items.find(value=>value.id===id);if(!item)return;
+    if(!confirm("هل تريد حذف المنتج «"+item.name+"» من ملف الكتالوج؟"))return;
+    items=items.filter(value=>value.id!==id);renderList();
+    if(editingId===id)resetForm();
+    setState("تم حذف المنتج من القائمة المحلية؛ نزّل الملف لنشر الحذف.");
+  }
+  $("images").addEventListener("change",async event=>{
+    const files=Array.from(event.target.files||[]);
+    if(files.length>4){alert("اختر أربع صور كحد أقصى في المرة الواحدة.");event.target.value="";return;}
+    try{
+      $("imageHint").textContent="جارٍ تجهيز الصور وضغطها…";
+      pendingImages=await Promise.all(files.map(compressImage));
+      const current=items.find(item=>item.id===editingId);
+      const combined=$("replaceImages").checked?pendingImages:((current&&current.images)||[]).concat(pendingImages);
+      previewImages(combined.slice(0,4));
+      $("imageHint").textContent="تم تجهيز "+pendingImages.length+" صورة جديدة.";
+    }catch(error){alert(error.message||"حدث خطأ أثناء معالجة الصور.");pendingImages=[];previewImages([]);}
+  });
+  $("replaceImages").addEventListener("change",()=>{
+    const current=items.find(item=>item.id===editingId);
+    const imgs=$("replaceImages").checked?pendingImages:((current&&current.images)||[]).concat(pendingImages);
+    previewImages(imgs.slice(0,4));
+  });
+  $("productForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=$("name").value.trim(),category=$("category").value.trim();
+    if(!name||!category){alert("أدخل اسم المنتج والقسم.");return;}
+    const price=$("price").value.trim()===""?null:Number($("price").value);
+    const oldRaw=$("oldPrice").value.trim(),oldPrice=oldRaw===""?null:Number(oldRaw);
+    if(price!==null&&(!Number.isFinite(price)||price<0)){alert("تحقق من السعر الحالي.");return;}
+    if(oldPrice!==null&&(!Number.isFinite(oldPrice)||oldPrice<0)){alert("تحقق من السعر السابق.");return;}
+    const existing=items.find(item=>item.id===editingId);
+    const oldImages=existing&&Array.isArray(existing.images)?existing.images:[];
+    let images=$("replaceImages").checked?pendingImages:oldImages.concat(pendingImages);
+    images=images.slice(0,4);
+    const item={
+      id:editingId||uid(),name:name,category:category,
+      description:$("description").value.trim(),
+      price:price,oldPrice:oldPrice,
+      stockStatus:$("stockStatus").value,
+      published:$("published").value==="true",
+      images:images
+    };
+    if(existing)items=items.map(value=>value.id===editingId?item:value);
+    else items.unshift(item);
+    renderList();resetForm();
+    setState("تم الحفظ محليًا. نزّل products.json لنشر التعديلات.");
+  });
+  $("resetForm").addEventListener("click",resetForm);
+  async function loadJsonFile(file){
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed))throw new Error("يجب أن يحتوي الملف على قائمة منتجات بصيغة JSON.");
+    items=parsed;renderList();resetForm();setState("تم تحميل "+items.length+" منتج من الملف.");
+  }
+  $("importBtn").addEventListener("click",()=>$("fileInput").click());
+  $("fileInput").addEventListener("change",async event=>{
+    const file=event.target.files&&event.target.files[0];if(!file)return;
+    try{await loadJsonFile(file)}catch(error){alert(error.message||"تعذر قراءة الملف.");}
+    event.target.value="";
+  });
+  $("loadOnline").addEventListener("click",async()=>{
+    setState("جارٍ تحميل ملف المتجر…");
+    try{
+      const response=await fetch(RAW_URL+"?v="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("لم نتمكن من الوصول إلى ملف المنتجات المنشور.");
+      await loadJsonFile({text:()=>response.text()});
+    }catch(error){setState("تعذر التحميل التلقائي؛ استخدم استيراد ملف products.json.");alert(error.message||"تعذر تحميل المنتجات.");}
+  });
+  $("exportBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(items,null,2)+"\n"],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="products.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    setState("تم تجهيز products.json للتنزيل. ارفعه إلى مستودع GitHub من حساب المالك.");
+  });
+  renderList();
+})();
+</script>
+</body>
+</html>
