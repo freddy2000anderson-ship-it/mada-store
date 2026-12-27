@@ -135,6 +135,7 @@
           <div class="how-controls">
             <button type="button" id="howPrev" disabled>السابق</button>
             <button type="button" id="howNext">الخطوة التالية ←</button>
+            <button type="button" id="howPlay" class="secondary">تشغيل الشرح ▶</button>
             <div class="how-progress" id="howProgress" aria-label="مراحل الشرح"></div>
           </div>
         </div>
@@ -324,6 +325,9 @@
       {kicker:"الخطوة الرابعة",title:"أرسل طلبك عبر واتساب",text:"املأ الاسم ورقم الهاتف والولاية والبلدية والعنوان وطريقة التوصيل. بعد ذلك راجع الرسالة التي تفتح في واتساب واضغط إرسال لتصل إلى المتجر.",demo:"أكمل البيانات وأرسل",detail:"راجع بياناتك ورسالة الطلب في واتساب، ثم اضغط إرسال."}
     ];
     let tutorialIndex=0;
+    let tutorialTimer=null;
+    function stopTutorial(){if(tutorialTimer){clearInterval(tutorialTimer);tutorialTimer=null;}$("howPlay").textContent="تشغيل الشرح ▶";}
+    function toggleTutorial(){if(tutorialTimer){stopTutorial();return;}$("howPlay").textContent="إيقاف الشرح ⏸";tutorialTimer=setInterval(()=>showTutorial(tutorialIndex+1),3200);}
     function showTutorial(index){
       tutorialIndex=(index+tutorialSteps.length)%tutorialSteps.length;
       const step=tutorialSteps[tutorialIndex];
@@ -337,8 +341,9 @@
       $("howProgress").querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>showTutorial(Number(button.dataset.step))));
       $("howDemo").style.animation="none";void $("howDemo").offsetWidth;$("howDemo").style.animation="";
     }
-    $("howPrev").addEventListener("click",()=>showTutorial(tutorialIndex-1));
-    $("howNext").addEventListener("click",()=>showTutorial(tutorialIndex+1));
+    $("howPrev").addEventListener("click",()=>{stopTutorial();showTutorial(tutorialIndex-1)});
+    $("howNext").addEventListener("click",()=>{stopTutorial();showTutorial(tutorialIndex+1)});
+    $("howPlay").addEventListener("click",toggleTutorial);
     showTutorial(0);
     let deferredInstallPrompt=null;
     const installButton=$("installBtn");
