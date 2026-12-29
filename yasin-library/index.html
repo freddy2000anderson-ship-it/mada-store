@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="فهرس مبسّط لمواد مكتبة أبي عبد الله ياسين فياض العلمية.">
+  <title>مكتبة أبي عبد الله ياسين فياض</title>
+  <style>
+    :root{color-scheme:light;--ink:#19332c;--muted:#687a72;--green:#1d5143;--green2:#2d6b58;--mint:#eaf3ed;--paper:#fbfaf6;--line:#e5eae3;--white:#fff;--gold:#c69a62;--shadow:0 14px 36px rgba(25,51,44,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+    .top{height:5px;background:linear-gradient(90deg,var(--gold),#d9c39d,var(--green2))}.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:var(--green);color:#f4ead8;display:grid;place-items:center;box-shadow:0 7px 18px #173f3520}.mark svg{width:25px;height:25px}.brand strong{display:block;font-size:16px;line-height:1.4}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.4px;direction:ltr;text-align:right}.channel{border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--green);font-size:13px;font-weight:700;background:#fff}
+    .hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(120deg,#153e34,#235b4b 70%,#367360);color:#fff;padding:clamp(28px,6vw,58px);box-shadow:var(--shadow)}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.hero:before{width:290px;height:290px;left:-75px;top:-135px}.hero:after{width:190px;height:190px;left:-25px;top:-85px}.kicker{display:inline-flex;align-items:center;gap:8px;color:#e6d7bd;font-size:12px;font-weight:700}.dot{width:7px;height:7px;background:var(--gold);border-radius:50%}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.35;margin:14px 0 9px;font-weight:800}.hero p{max-width:620px;margin:0;color:#e4eee8;font-size:15px}.hero-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:6px 12px;font-size:12px;color:#f2f4ef}
+    .tools{display:grid;grid-template-columns:1fr 210px;gap:10px;margin:22px 0 14px}.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 15px;min-height:54px}.search svg{width:19px;height:19px;stroke:var(--muted);flex:none}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px}.search input::placeholder{color:#91a097}.select{background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 13px;color:var(--ink);outline:0;min-height:54px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 20px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;color:var(--muted);font-size:12px;cursor:pointer}.filter.active{background:var(--green);border-color:var(--green);color:#fff}
+    .result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 12px}.result-head h2{margin:0;font-size:19px}.count{font-size:12px;color:var(--muted);background:var(--mint);border-radius:999px;padding:5px 10px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:9px;min-height:170px;transition:transform .18s,border-color .18s,box-shadow .18s}.item:hover{transform:translateY(-2px);border-color:#c7d8cd;box-shadow:var(--shadow)}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.tag{display:inline-block;color:var(--green);background:var(--mint);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}.date{font-size:11px;color:#87958d}.item h3{margin:0;font-size:16px;line-height:1.55}.desc{margin:0;color:var(--muted);font-size:12px}.open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #edf0eb;color:var(--green);font-size:12px;font-weight:700}.open span:last-child{font-size:17px}
+    .empty{display:none;padding:35px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cfd9d1;border-radius:18px}.note{margin:20px 0;padding:14px 16px;border:1px solid #e6e3d8;background:#f7f5ee;border-radius:15px;color:#6c6a5e;font-size:12px}.note b{color:var(--ink)}footer{margin-top:30px;padding:22px 0 28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.footer-links{display:flex;gap:15px;flex-wrap:wrap;color:var(--green);font-weight:700}
+    @media(max-width:650px){.nav{padding:14px 0}.brand strong{font-size:14px}.channel{font-size:11px;padding:7px 10px}.hero{border-radius:21px}.tools{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.item{min-height:150px}.result-head h2{font-size:17px}}
+  </style>
+</head>
+<body>
+  <div class="top"></div>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./" aria-label="مكتبة أبي عبد الله ياسين فياض">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.8 6.4 4.4 3 5.3v13c3.4-.9 6.5-.5 9 1.2 2.5-1.7 5.6-2.1 9-1.2v-13c-3.4-.9-6.5-.5-9 1.2Z"/><path d="M12 6.5v13"/></svg></span>
+        <span><strong>مكتبة أبي عبد الله ياسين فياض</strong><small>YASIN FAYAD · KNOWLEDGE LIBRARY</small></span>
+      </a>
+      <a class="channel" href="https://t.me/yasinfayad" target="_blank" rel="noopener">قناة تيليجرام ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="kicker"><i class="dot"></i> فهرس علمي مبسّط</span>
+        <h1>العلمُ النافع…<br>أثرٌ يبقى ويُنتفع به.</h1>
+        <p>تصفّح عناوين الدروس والخطب والفوائد، وابحث عمّا تريد، ثم انتقل إلى المنشور الأصلي في قناة الشيخ.</p>
+        <div class="hero-foot"><span class="pill">واجهة خفيفة وسريعة</span><span class="pill">تعمل على الهاتف والحاسوب</span><span class="pill">دون تسجيل أو اشتراك</span></div>
+      </section>
+
+      <section aria-label="البحث والتصفية">
+        <div class="tools">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="ابحث عن درس أو خطبة أو كلمة..." autocomplete="off"></label>
+          <select class="select" id="kind" aria-label="تصفية حسب نوع المادة"><option value="">كل الأنواع</option><option value="صوتي">صوتي</option><option value="مرئي">مرئي</option><option value="كتابي">كتابي</option></select>
+        </div>
+        <div class="filters" id="filters"></div>
+      </section>
+
+      <div class="result-head"><h2 id="heading">مواد من فهرس القناة</h2><span class="count" id="count">17 مادة</span></div>
+      <section class="grid" id="items" aria-live="polite"></section>
+      <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو اختر قسمًا مختلفًا.</div>
+
+      <aside class="note"><b>تنبيه:</b> هذه نسخة مجانية خفيفة للفهرسة، وتفتح التسجيلات والمواد من مصدرها الأصلي في تيليجرام. لم تُنقل بعد قاعدة بيانات النسخة السابقة أو ملفاتها المرفوعة؛ لذلك لا تُعد هذه الصفحة نسخة احتياطية كاملة منها.</aside>
+    </main>
+    <footer>
+      <span>مكتبة أبي عبد الله ياسين فياض · فهرس القناة</span>
+      <span class="footer-links"><a href="https://t.me/yasinfayad" target="_blank" rel="noopener">القناة الأصلية</a><a href="https://freddy2000anderson-ship-it.github.io/mada-store/" target="_blank" rel="noopener">العودة إلى مدى</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const entries = [
+      {post:302,title:"خطب الجمعة",section:"الخطب",kind:"صوتي",date:"2023-10-23"},
+      {post:312,title:"خطب الجمعة",section:"الخطب",kind:"صوتي",date:"2023-10-24"},
+      {post:553,title:"خطب الجمعة بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
+      {post:308,title:"شرح الأصول الستة",section:"الدروس",kind:"كتابي",date:"2023-10-24"},
+      {post:311,title:"شرح ثلاثة الأصول",section:"الدروس",kind:"كتابي",date:"2023-10-24"},
+      {post:316,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-25"},
+      {post:317,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-25"},
+      {post:324,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
+      {post:555,title:"شرح كتاب التوحيد بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
+      {post:325,title:"شرح العواصم من القواصم",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
+      {post:326,title:"المحاضرات",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
+      {post:557,title:"المحاضرات بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
+      {post:417,title:"آية الكرسي وتفسيرها",section:"الدروس",kind:"كتابي",date:"2023-11-16"},
+      {post:559,title:"مجموعة نيّرة من فوائد متنوعة",section:"الفوائد",kind:"كتابي",date:"2024-03-11"},
+      {post:628,title:"المجالس الرمضانية البهية — رياض الصائمين",section:"المرئيات",kind:"مرئي",date:"2024-05-09"},
+      {post:630,title:"المجالس الرمضانية البهية — رياض الصائمين",section:"الدروس",kind:"صوتي",date:"2024-05-09"},
+      {post:975,title:"الجهر بآمين في الصلاة للإمام والمأموم",section:"المقالات والبحوث",kind:"كتابي",date:"2025-08-07"}
+    ];
+    const categories=["الكل","الدروس","الخطب","الفوائد","المرئيات","المقالات والبحوث"];
+    let active="الكل";
+    const items=document.getElementById("items"), filters=document.getElementById("filters");
+    const q=document.getElementById("q"), kind=document.getElementById("kind");
+    const count=document.getElementById("count"), heading=document.getElementById("heading"), empty=document.getElementById("empty");
+    const norm=s=>(s||"").toLocaleLowerCase("ar").replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/[ة]/g,"ه");
+    function drawFilters(){
+      filters.innerHTML=categories.map(c=>'<button class="filter '+(c===active?'active':'')+'" type="button" data-category="'+c+'">'+c+'</button>').join("");
+      filters.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;drawFilters();drawItems();}));
+    }
+    function drawItems(){
+      const term=norm(q.value.trim());
+      const found=entries.filter(e=>(active==="الكل"||e.section===active)&&(!kind.value||e.kind===kind.value)&&(!term||norm(e.title+" "+e.section+" "+e.kind).includes(term)));
+      items.innerHTML=found.map(e=>'<a class="item" href="https://t.me/yasinfayad/'+e.post+'" target="_blank" rel="noopener"><div class="meta"><span class="tag">'+e.section+' · '+e.kind+'</span><span class="date">'+e.date+'</span></div><h3>'+e.title+'</h3><p class="desc">منشور في قناة أبي عبد الله ياسين فياض</p><div class="open"><span>فتح المنشور الأصلي في تيليجرام</span><span>↗</span></div></a>').join("");
+      count.textContent=found.length+" مادة";
+      heading.textContent=active==="الكل"?"مواد من فهرس القناة":active;
+      empty.style.display=found.length?"none":"block";
+      items.style.display=found.length?"grid":"none";
+    }
+    q.addEventListener("input",drawItems);kind.addEventListener("change",drawItems);
+    drawFilters();drawItems();
+  </script>
+</body>
+</html>
