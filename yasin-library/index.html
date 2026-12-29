@@ -41,7 +41,7 @@
       <section aria-label="البحث والتصفية">
         <div class="tools">
           <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="ابحث عن درس أو خطبة أو كلمة..." autocomplete="off"></label>
-          <select class="select" id="kind" aria-label="تصفية حسب نوع المادة"><option value="">كل الأنواع</option><option value="صوتي">صوتي</option><option value="مرئي">مرئي</option><option value="كتابي">كتابي</option></select>
+          <select class="select" id="kind" aria-label="تصفية حسب نوع المادة"><option value="">كل الأنواع</option><option value="صوتي">صوتي</option><option value="مرئي">مرئي</option><option value="منشور">منشور غير محدد النوع</option></select>
         </div>
         <div class="filters" id="filters"></div>
       </section>
@@ -60,23 +60,23 @@
 
   <script>
     const entries = [
-      {post:302,title:"خطب الجمعة",section:"الخطب",kind:"صوتي",date:"2023-10-23"},
-      {post:312,title:"خطب الجمعة",section:"الخطب",kind:"صوتي",date:"2023-10-24"},
+      {post:302,title:"خطب الجمعة",section:"الخطب",kind:"منشور",date:"2023-10-23"},
+      {post:312,title:"خطب الجمعة",section:"الخطب",kind:"منشور",date:"2023-10-24"},
       {post:553,title:"خطب الجمعة بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
-      {post:308,title:"شرح الأصول الستة",section:"الدروس",kind:"كتابي",date:"2023-10-24"},
-      {post:311,title:"شرح ثلاثة الأصول",section:"الدروس",kind:"كتابي",date:"2023-10-24"},
-      {post:316,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-25"},
-      {post:317,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-25"},
-      {post:324,title:"شرح كتاب التوحيد",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
+      {post:308,title:"شرح الأصول الستة",section:"الدروس",kind:"منشور",date:"2023-10-24"},
+      {post:311,title:"شرح ثلاثة الأصول",section:"الدروس",kind:"منشور",date:"2023-10-24"},
+      {post:316,title:"شرح كتاب التوحيد",section:"الدروس",kind:"منشور",date:"2023-10-25"},
+      {post:317,title:"شرح كتاب التوحيد",section:"الدروس",kind:"منشور",date:"2023-10-25"},
+      {post:324,title:"شرح كتاب التوحيد",section:"الدروس",kind:"منشور",date:"2023-10-30"},
       {post:555,title:"شرح كتاب التوحيد بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
-      {post:325,title:"شرح العواصم من القواصم",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
-      {post:326,title:"المحاضرات",section:"الدروس",kind:"كتابي",date:"2023-10-30"},
+      {post:325,title:"شرح العواصم من القواصم",section:"الدروس",kind:"منشور",date:"2023-10-30"},
+      {post:326,title:"المحاضرات",section:"الدروس",kind:"منشور",date:"2023-10-30"},
       {post:557,title:"المحاضرات بالفيديو",section:"المرئيات",kind:"مرئي",date:"2024-03-11"},
-      {post:417,title:"آية الكرسي وتفسيرها",section:"الدروس",kind:"كتابي",date:"2023-11-16"},
-      {post:559,title:"مجموعة نيّرة من فوائد متنوعة",section:"الفوائد",kind:"كتابي",date:"2024-03-11"},
+      {post:417,title:"آية الكرسي وتفسيرها",section:"الدروس",kind:"منشور",date:"2023-11-16"},
+      {post:559,title:"مجموعة نيّرة من فوائد متنوعة",section:"الفوائد",kind:"منشور",date:"2024-03-11"},
       {post:628,title:"المجالس الرمضانية البهية — رياض الصائمين",section:"المرئيات",kind:"مرئي",date:"2024-05-09"},
       {post:630,title:"المجالس الرمضانية البهية — رياض الصائمين",section:"الدروس",kind:"صوتي",date:"2024-05-09"},
-      {post:975,title:"الجهر بآمين في الصلاة للإمام والمأموم",section:"المقالات والبحوث",kind:"كتابي",date:"2025-08-07"}
+      {post:975,title:"الجهر بآمين في الصلاة للإمام والمأموم",section:"المقالات والبحوث",kind:"منشور",date:"2025-08-07"}
     ];
     const categories=["الكل","الدروس","الخطب","الفوائد","المرئيات","المقالات والبحوث"];
     let active="الكل";
